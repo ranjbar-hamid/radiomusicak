@@ -2,12 +2,17 @@
 
 @font-face {
   font-family: "vazir";
-  src: url("/public/font/Vazir.ttf");
+  src: url("/font/Vazir.ttf");
 }
 
 @font-face {
   font-family: "lalezar";
-  src: url("/public/font/Lalezar.ttf");
+  src: url("/font/Lalezar.ttf");
+}
+
+@theme{
+  --font-vazir:"vazir";
+  --font-lalezar:"lalezar";
 }
 
 .font-vazir {
