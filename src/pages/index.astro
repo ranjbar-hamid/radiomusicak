@@ -3,24 +3,36 @@ import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 import PlayerFrame from "../Item/PlayerFrame.astro";
 import SongCard from "../Item/SongCard.astro";
+// import fs from "node:fs/promises";
+// import path from "node:path";
 
-const f = await fetch(
-  "https://script.google.com/macros/s/AKfycbz2ilrGauIAJoWzpZ3IcBv6gEato1hUWcC5p-1OJctJZcmwSIiLvrA5n5c8QZ9E5Mb3/exec?t=list&start=0&end=50",
-  {
-    cache: "force-cache",
-    next: { revalidate: 3600 * 24 * 7 },
-  } as RequestInit
+import { getData } from "../lib/getData";
+Astro.response.headers.set(
+  "cache-Control",
+  "public, s-maxage=60,dtale-while-revalidate=86400",
 );
-const data = await f.json();
+let data: any = getData();
+
+// const filePath = path.join(process.cwd(), "src/data/data.json");
+// let data: any;
+
+// data = await fs
+//   .readFile(filePath, "utf-8")
+//   .then((d) => JSON.parse(d))
+//   .catch((d) => (d) => [{}]);
+
+// if (!data || data?.length <= 1) {
+//   const f = await fetch(
+//     "https://script.google.com/macros/s/AKfycbz2ilrGauIAJoWzpZ3IcBv6gEato1hUWcC5p-1OJctJZcmwSIiLvrA5n5c8QZ9E5Mb3/exec?t=list&start=0&end=50",
+//   );
+//   data = await f.json();
+//   await fs.writeFile(filePath, JSON.stringify(data), "utf-8");
+// }
 ---
 
 <Layout title="رادیو موزیکک" lang="fa" data={data}>
-  <section
-    class="grid grid-cols-3 relative md:grid-cols-4 lg:grid-cols-6 w-full gap-0.5"
-  >
-    <div
-      class="col-span-full h-40 md:h-auto flex flex-col items-center justify-center md:col-span-4"
-    >
+  <section class="grid grid-cols-3 relative md:grid-cols-4 lg:grid-cols-6 w-full gap-0.5">
+    <div class="col-span-full h-40 md:h-auto flex flex-col items-center justify-center md:col-span-4">
       <h1 class="text-xl text-center">
         بهترین لحظه‌های آلبوم‌ها و قطعات موسیقی
       </h1>
@@ -29,7 +41,8 @@ const data = await f.json();
         onsubmit="event.preventDefault(); window.location = this.action + document.getElementById('search').value;"
         class="flex flex-row border-2 border-gray-500 w-full my-2 mx-auto md:w-2/5 rounded-full py-1 px-3"
       >
-        <input required
+        <input
+          required
           id="search"
           class="w-full outline-0"
           placeholder="جستجو..."
