@@ -6,6 +6,7 @@ export async function getData() {
     const r = await fetch(API_URL);
     return await r.json();
   } catch (e) {
+    console.log("err")
     return [];
   }
 }

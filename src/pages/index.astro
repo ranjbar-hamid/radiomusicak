@@ -3,31 +3,16 @@ import Layout from "../layouts/Layout.astro";
 import "../styles/global.css";
 import PlayerFrame from "../Item/PlayerFrame.astro";
 import SongCard from "../Item/SongCard.astro";
-// import fs from "node:fs/promises";
-// import path from "node:path";
-
 import { getData } from "../lib/getData";
+let data: any;
+
 Astro.response.headers.set(
   "cache-Control",
   "public, s-maxage=60,dtale-while-revalidate=86400",
 );
-let data: any = getData();
 
-// const filePath = path.join(process.cwd(), "src/data/data.json");
-// let data: any;
 
-// data = await fs
-//   .readFile(filePath, "utf-8")
-//   .then((d) => JSON.parse(d))
-//   .catch((d) => (d) => [{}]);
-
-// if (!data || data?.length <= 1) {
-//   const f = await fetch(
-//     "https://script.google.com/macros/s/AKfycbz2ilrGauIAJoWzpZ3IcBv6gEato1hUWcC5p-1OJctJZcmwSIiLvrA5n5c8QZ9E5Mb3/exec?t=list&start=0&end=50",
-//   );
-//   data = await f.json();
-//   await fs.writeFile(filePath, JSON.stringify(data), "utf-8");
-// }
+data = await getData();
 ---
 
 <Layout title="رادیو موزیکک" lang="fa" data={data}>
