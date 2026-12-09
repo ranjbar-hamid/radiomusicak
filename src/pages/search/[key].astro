@@ -3,17 +3,16 @@ import Layout from "../../layouts/Layout.astro";
 import "../../styles/global.css";
 import PlayerFrame from "../../Item/PlayerFrame.astro";
 import SongCard from "../../Item/SongCard.astro";
+import { getData } from "../../lib/getData";
+let rareData: any;
 
 const { key } = Astro.params;
-
-const f = await fetch(
-  "https://script.google.com/macros/s/AKfycbz2ilrGauIAJoWzpZ3IcBv6gEato1hUWcC5p-1OJctJZcmwSIiLvrA5n5c8QZ9E5Mb3/exec?t=list&start=0&end=50",
-  {
-    cache: "force-cache",
-    next: { revalidate: 3600 * 24 * 7 },
-  } as RequestInit
+Astro.response.headers.set(
+  "cache-Control",
+  "public, s-maxage=60, stale-while-revalidate=86400",
 );
-const rareData = await f.json();
+
+rareData = await getData();
 
 const data = rareData.filter(
   (i: any) =>
@@ -25,15 +24,21 @@ const data = rareData.filter(
     i.albumE?.toString().toLowerCase().includes(key?.toLowerCase()) ||
     i.artist?.toString().toLowerCase().includes(key?.toLowerCase()) ||
     i.artistE?.toString().toLowerCase().includes(key?.toLowerCase()) ||
-    i.key?.toString().toLowerCase().includes(key?.toLowerCase())
+    i.key?.toString().toLowerCase().includes(key?.toLowerCase()),
 );
 ---
 
 <Layout title={key} lang="fa" dir="rtl" data={data}>
-  <section
-    class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 w-full gap-0.5"
-  >
- {data.length ? <PlayerFrame cast={data[0]?.cast} />
-    <SongCard data={data} /> :<div class="text-center text-2xl w-full col-span-full">نتیجه یافت نشد</div>}
+  <section class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 w-full gap-0.5">
+    {data.length ? (
+      <>
+        <PlayerFrame cast={data[0]?.cast} />
+        <SongCard data={data} />
+      </>
+    ) : (
+      <div class="text-center text-2xl w-full col-span-full">
+        نتیجه یافت نشد
+      </div>
+    )}
   </section>
 </Layout>
